@@ -1,0 +1,2 @@
+ALTER TABLE beneficiarios
+    MODIFY COLUMN uf VARCHAR(2) NOT NULL;

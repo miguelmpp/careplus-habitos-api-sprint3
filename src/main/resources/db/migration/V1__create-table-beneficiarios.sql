@@ -1,0 +1,20 @@
+CREATE TABLE beneficiarios (
+                               id BIGINT NOT NULL AUTO_INCREMENT,
+                               nome VARCHAR(120) NOT NULL,
+                               email VARCHAR(120) NOT NULL,
+                               cpf VARCHAR(11) NOT NULL,
+                               telefone VARCHAR(20) NOT NULL,
+                               logradouro VARCHAR(120) NOT NULL,
+                               numero VARCHAR(20),
+                               complemento VARCHAR(120),
+                               bairro VARCHAR(80) NOT NULL,
+                               cidade VARCHAR(80) NOT NULL,
+                               uf CHAR(2) NOT NULL,
+                               cep VARCHAR(8) NOT NULL,
+                               ativo BOOLEAN NOT NULL DEFAULT TRUE,
+                               created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                               updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                               CONSTRAINT pk_beneficiarios PRIMARY KEY (id),
+                               CONSTRAINT uk_beneficiarios_email UNIQUE (email),
+                               CONSTRAINT uk_beneficiarios_cpf UNIQUE (cpf)
+);
